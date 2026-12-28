@@ -10,7 +10,8 @@ find_package(OpenXR REQUIRED CONFIG)
 add_library(native_app_glue STATIC ${ANDROID_NDK}/sources/android/native_app_glue/android_native_app_glue.c)
 target_include_directories(native_app_glue PUBLIC ${ANDROID_NDK}/sources/android/native_app_glue)
 
-add_library(rmscan_capture SHARED main.cpp core.cpp status_text.cpp stereo_camera.cpp)
+add_library(rmscan_capture SHARED main.cpp core.cpp model.cpp model_renderer.cpp net.cpp status_text.cpp stereo_camera.cpp
+    transfer.cpp)
 target_compile_options(rmscan_capture PRIVATE -Wall -Wextra -Wno-missing-field-initializers)
 target_compile_definitions(rmscan_capture PRIVATE RMSCAN_VERSION="${RMSCAN_VERSION}")
 # NativeActivity looks this symbol up by name, so the linker must keep it.

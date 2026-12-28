@@ -119,7 +119,7 @@ static void testWriter(const std::filesystem::path& root) {
 }
 
 static void writeStatusPreview(const std::filesystem::path& path) {
-    const auto rgba = drawStatus("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "0123456789 .,:!/-");
+    const auto rgba = drawStatus("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "0123456789 .,:!/-%", "GRIP: MOVE  STICK: TURN/SIZE");
     std::ofstream out(path, std::ios::binary);
     out << "P6 " << kStatusWidth << " " << kStatusHeight << " 255\n";
     for (int y = kStatusHeight - 1; y >= 0; --y)

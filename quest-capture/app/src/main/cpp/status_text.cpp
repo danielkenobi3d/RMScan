@@ -9,6 +9,7 @@ namespace {
 // 5x7 glyphs, one byte per column, lowest bit at the top.
 struct Glyph { char c; uint8_t columns[5]; };
 constexpr Glyph kFont[] = {
+    {'%', {0x23, 0x13, 0x08, 0x64, 0x62}},
     {'!', {0x00, 0x00, 0x5F, 0x00, 0x00}}, {',', {0x00, 0x50, 0x30, 0x00, 0x00}},
     {'-', {0x08, 0x08, 0x08, 0x08, 0x08}}, {'.', {0x00, 0x60, 0x60, 0x00, 0x00}},
     {'/', {0x20, 0x10, 0x08, 0x04, 0x02}}, {':', {0x00, 0x36, 0x36, 0x00, 0x00}},
@@ -55,11 +56,12 @@ void drawLine(std::vector<uint8_t>& rgba, const std::string& text, int top) {
 
 }  // namespace
 
-std::vector<uint8_t> drawStatus(const std::string& line1, const std::string& line2) {
+std::vector<uint8_t> drawStatus(const std::string& line1, const std::string& line2, const std::string& line3) {
     std::vector<uint8_t> rgba(size_t(kStatusWidth) * kStatusHeight * 4, 0);
     for (size_t i = 3; i < rgba.size(); i += 4) rgba[i] = 170;
     drawLine(rgba, line1, 10);
     drawLine(rgba, line2, 41);
+    drawLine(rgba, line3, 72);
     return rgba;
 }
 
