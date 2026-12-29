@@ -2,8 +2,9 @@
 
 A native C++ OpenXR app for Meta Quest 3. It shows passthrough, and each trigger
 press saves a photo from the left and right passthrough cameras with their
-calibration, timestamps and headset pose. A computer later rebuilds a 3D model of
-the object (about 20 cm) from these photos.
+calibration, timestamps and headset pose. It sends finished scans over Wi-Fi to the
+program in [`computer`](../computer/README.md), which builds a 3D model of the object
+(about 20 cm), and shows that model in your room at its real size.
 
 **This version has not been run on a headset.** See [What is not tested](#what-is-not-tested).
 
@@ -53,7 +54,9 @@ adb shell am start -n com.rmscan.capture/android.app.NativeActivity
    heights, about 70 photos in total, are a reasonable start.
    After the first saved photo, the app locks exposure and white balance until the next
    scan, so take the first one from a typical position.
-5. Press **B** or **Y** before you scan another object.
+5. Press **A** or **X** to send the scan to the computer. This also starts a new scan.
+   Press **B** or **Y** instead to start a new scan without sending this one. Until you
+   take the next photo, **A** can still send it.
 
 The photos are taken from the headset, so point your head at the object, slightly
 above its centre: the cameras look about 11 degrees down.
@@ -61,13 +64,29 @@ above its centre: the cameras look about 11 degrees down.
 Resetting the view, or taking the headset off, starts a new scan folder, because the
 position data may no longer line up with the earlier photos.
 
-Copy the scans to the computer:
+## See the model
+
+When the controllers buzz and the panel shows `MODEL READY`, click a thumbstick. The model
+appears in front of you at real size. Models stay on the headset, newest first.
+
+| Control | While a model is shown |
+|---|---|
+| Hold the grip | Move and turn the model with your hand |
+| Stick left or right | Turn it |
+| Stick up or down | Make it larger or smaller |
+| **B** or **Y** | Back in front of you, at real size |
+| **A** or **X** | Next model |
+| Click a stick | Back to taking photos |
+
+## Copy scans by hand
+
+You can also copy the scans to the computer with a USB cable:
 
 ```
 adb pull /sdcard/Android/data/com.rmscan.capture/files/captures
 ```
 
-Uninstalling the app deletes its captures from the headset.
+Uninstalling the app deletes its captures and models from the headset.
 
 If something goes wrong, `adb logcat -s RMScan` shows the app's log.
 
@@ -164,9 +183,23 @@ g++ -std=c++20 tests/core_test.cpp app/src/main/cpp/core.cpp app/src/main/cpp/st
 ./build/core_test build/core_test_out
 ```
 
+The transfer is tested together with the computer program, see its
+[README](../computer/README.md#tests). This checks the model file and the placement in the
+room, and draws a model with the app's own drawing code (Linux, with Mesa's EGL and GLES):
+
+```
+g++ -std=c++20 tests/model_test.cpp app/src/main/cpp/{model,model_renderer,core}.cpp -lEGL -lGLESv2 -o build/model_test
+EGL_PLATFORM=surfaceless ./build/model_test MODEL.rmm TEXTURE.rgba WIDTH HEIGHT build/view.ppm
+```
+
 ## What is not tested
 
 Nothing here has run on a headset yet. These points are assumptions to check first:
+
+- **Drawing in the headset.** The drawing code is tested on a computer. How it joins with
+  passthrough, both eyes and the controllers is not.
+- **Finding the computer.** Some routers block the broadcast that the app uses. The computer
+  program's `--usb` option avoids it.
 
 - **Both cameras at once.** The app streams left and right together, at 1728x1728 if both
   offer it, then 1280x1280, then 1280x960. Meta's native pages do not say whether two

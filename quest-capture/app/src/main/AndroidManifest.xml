@@ -5,6 +5,9 @@
     <uses-permission android:name="horizonos.permission.HEADSET_CAMERA" />
     <uses-permission android:name="android.permission.CAMERA" />
 
+    <!-- To send scans to the computer on the local network. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <uses-feature android:name="android.hardware.vr.headtracking" android:required="true" android:version="1" />
     <!-- CAMERA would otherwise imply a required android.hardware.camera. -->
     <uses-feature android:name="android.hardware.camera" android:required="false" />
