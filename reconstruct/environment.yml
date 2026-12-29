@@ -1,0 +1,12 @@
+# Works on any computer. With an NVIDIA card, environment-nvidia.yml is faster. See README.md.
+name: rmscan
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - trimesh
+  - pillow
+  - pycolmap=4.2.1=cpu*
+  - openmvs=2.4.0=cpu*

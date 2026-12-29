@@ -1,0 +1,12 @@
+# Faster depth step on an NVIDIA card (GTX 16 series, RTX 20 series or newer). See README.md.
+name: rmscan-nvidia
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - trimesh
+  - pillow
+  - pycolmap=4.2.1=cpu*
+  - openmvs=2.4.0=cuda13*
